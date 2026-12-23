@@ -1,4 +1,42 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BTC Kalshi Monitor</title><style>body{font:16px -apple-system,system-ui,sans-serif;background:#101722;color:#e9eef6;margin:0;padding:18px}main{max-width:620px;margin:auto}h1{font-size:25px}small,.muted{color:#a9b6c8}section{background:#1c2737;border-radius:16px;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.v{font-size:24px;font-weight:650;margin-top:4px;overflow-wrap:anywhere}button,a{color:#fff}button{background:#315bd5;border:0;padding:12px 20px;border-radius:12px;font-size:16px}a{color:#a9c8ff}#signal{font-size:30px;font-weight:700}p{line-height:1.45}label{display:block;color:#a9b6c8;font-size:13px}</style></head><body><main><h1>BTC · Kalshi 15m</h1><small>Read-only experimental monitor</small><section><div id="signal">WAIT</div><p id="reason" class="muted">Loading public data…</p></section><section class="grid"><div><label>BTC / USD · Coinbase</label><div class="v" id="btc">—</div></div><div><label>Kalshi target</label><div class="v" id="target">—</div></div><div><label>Difference (proxy)</label><div class="v" id="diff">—</div></div><div><label>Time to close</label><div class="v" id="clock">—</div></div><div><label>YES ask</label><div class="v" id="yes">—</div></div><div><label>NO ask</label><div class="v" id="no">—</div></div></section><section><b>1-minute momentum</b><p id="ind" class="muted">Waiting for candles</p><small>EMA 9 / 21 and RSI 14, based on completed Coinbase candles. Momentum is not a calibrated probability.</small></section><section><b>Market</b><p id="market" class="muted">—</p><small id="updated">Not updated yet</small><p><button id="refresh">Refresh now</button></p><a href="https://kalshi.com/markets/kxbtc15m" target="_blank" rel="noopener">Open Kalshi ↗</a></section><p class="muted">Refreshes every 15 seconds while this page is active. No orders or account access. Coinbase is not the settlement index. Check the contract rules and official index on Kalshi. Signals are unvalidated and may be wrong. Network or browser restrictions may block data.</p></main><script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BTC Kalshi Monitor</title><style>body{font:16px -apple-system,system-ui,sans-serif;background:#101722;color:#e9eef6;margin:0;padding:18px}main{max-width:620px;margin:auto}h1{font-size:25px}small,.muted{color:#a9b6c8}section{background:#1c2737;border-radius:16px;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.v{font-size:24px;font-weight:650;margin-top:4px;overflow-wrap:anywhere}button,a{color:#fff}button{background:#315bd5;border:0;padding:12px 20px;border-radius:12px;font-size:16px}a{color:#a9c8ff}#signal{font-size:30px;font-weight:700}p{line-height:1.45}label{display:block;color:#a9b6c8;font-size:13px}</style></head><body><main><h1>BTC · Kalshi 15m</h1><small>Read-only experimental monitor</small><section><div id="signal">WAIT</div><p id="reason" class="muted">Loading public data…</p></section><section class="grid"><div><label>BTC / USD · Coinbase</label><div class="v" id="btc">—</div></div><div><label>Kalshi target</label><div class="v" id="target">—</div></div><div><label>Difference (proxy)</label><div class="v" id="diff">—</div></div><div><label>Time to close</label><div class="v" id="clock">—</div></div><div><label>YES ask</label><div class="v" id="yes">—</div></div><div><label>NO ask</label><div class="v" id="no">—</div></div></section><section><b>1-minute momentum</b><p id="ind" class="muted">Waiting for candles</p><small>EMA 9 / 21 and RSI 14, based on completed Coinbase candles. Momentum is not a calibrated probability.</small></section><section><b>Market</b><p id="market" class="muted">—</p><small id="updated">Not updated yet</small><p><button id="refresh">Refresh now</button></p><a href="https://kalshi.com/markets/kxbtc15m" target="_blank" rel="noopener">Open Kalshi ↗</a></section><p class="muted">Refreshes every 15 seconds while this page is active. No orders or account access. Coinbase is not the settlement index. Check the contract rules and official index on Kalshi. Signals are unvalidated and may be wrong. Network or browser restrictions may block data.</p></<section>
+
+  <h2>Bitcoin · BTC/USD · 15m</h2>
+
+  <div class="tradingview-widget-container">
+
+    <div class="tradingview-widget-container__widget"></div>
+
+    <script
+
+      src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js"
+
+      async>
+
+    {
+
+      "width": "100%",
+
+      "height": 450,
+
+      "symbol": "COINBASE:BTCUSD",
+
+      "interval": "15",
+
+      "timezone": "America/Chicago",
+
+      "theme": "dark",
+
+      "style": "1",
+
+      "locale": "en"
+
+    }
+
+    </script>
+
+  </div>
+
+</section>main><script>
 const $=id=>document.getElementById(id), base='https://external-api.kalshi.com/trade-api/v2', money=n=>Number.isFinite(n)?n.toLocaleString('en-US',{style:'currency',currency:'USD'}):'—';let close=0,busy=false;
 async function get(url){let r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 function num(x){return x==null||x===''?NaN:Number(x)}function quote(m,k){let d=num(m[k+'_dollars']);if(!Number.isFinite(d))d=num(m[k])/100;return Number.isFinite(d)?Math.round(d*100)+'¢':'—'}
